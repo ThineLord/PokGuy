@@ -142,7 +142,6 @@ button.primary-button {
   background-image: var(--grain);
   mix-blend-mode: soft-light;
 }
-.topbar,
 .panel,
 .note-field,
 .action-bar,
@@ -164,16 +163,14 @@ button.primary-button {
 .panel,
 .note-field,
 .action-bar,
-.seat-detail-dialog,
-.topbar {
+.seat-detail-dialog {
   position: relative;
   isolation: isolate;
 }
 .panel::before,
 .note-field::before,
 .action-bar::before,
-.seat-detail-dialog::before,
-.topbar::before {
+.seat-detail-dialog::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -194,10 +191,23 @@ button.primary-button {
   padding: env(safe-area-inset-top)
     max(var(--gutter), env(safe-area-inset-right)) 0
     max(var(--gutter), env(safe-area-inset-left));
-  border-radius: 0;
-  border-width: 0 0 1px;
-  background: light-dark(#fffcf274, #091d2a94);
-  box-shadow: 0 4px 24px #163d4410;
+}
+/* Leave the sky untouched until page content passes behind the controls. */
+.topbar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -24px;
+  pointer-events: none;
+  background: light-dark(#e5eee0db, #102a3cdb);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  mask-image: linear-gradient(black calc(100% - 36px), transparent);
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+.topbar[data-scrolled]::before {
+  opacity: 1;
 }
 .topbar button,
 .topbar-meta,
@@ -232,20 +242,29 @@ button.primary-button {
   gap: 3px;
 }
 .topbar nav button {
+  position: relative;
   color: var(--secondary);
-  border-radius: 24px;
   padding: 0 clamp(14px, 1.5vw, 26px);
 }
-.topbar nav button:hover {
-  background: var(--raised);
+.topbar nav button::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.2s ease-out;
 }
+.topbar nav button:hover,
 .topbar nav .active,
-.topbar nav .active:hover {
-  color: var(--primary-ink);
-  background: var(--primary);
-  box-shadow:
-    0 3px 8px #04231e20,
-    inset 0 1px 1px #ffffff38;
+.topbar-meta button:hover,
+.theme-select:hover {
+  color: var(--accent);
+}
+.topbar nav .active::after {
+  transform: scaleX(1);
 }
 .topbar nav .active .icon {
   stroke-width: 2;
@@ -262,15 +281,11 @@ button.primary-button {
   min-width: 44px;
   height: 44px;
   border-radius: 40px;
-  background: var(--raised);
-  border: 1px solid var(--line);
+  padding-inline: 8px;
   font-size: 13px;
 }
 .theme-select {
   position: relative;
-}
-.theme-select:hover {
-  border-color: var(--line-strong);
 }
 .theme-select select {
   position: absolute;
@@ -324,9 +339,6 @@ button.primary-button {
   .topbar-meta {
     gap: 6px;
   }
-  .language-toggle {
-    padding: 0 10px;
-  }
 }
 @media (max-width: 760px) {
   .app-shell {
@@ -362,11 +374,9 @@ button.primary-button {
   .topbar-meta {
     gap: 5px;
   }
-  .topbar-meta button,
-  .theme-select {
-    border: 0;
-    background: transparent;
-    padding-inline: 8px;
+  .topbar nav button::after {
+    bottom: -2px;
+    width: 20px;
   }
   .panel input,
   .panel select,

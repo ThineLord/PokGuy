@@ -5,6 +5,8 @@
   --reflection: light-dark(#fffde8, #cff2ff);
   position: fixed;
   inset: 0;
+  /* Reserve enough sky for the navigation on short landscape screens. */
+  min-height: calc(660px + 4 * env(safe-area-inset-top));
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -26,6 +28,13 @@
 
   :root[data-theme="dark"] .lake-scene {
     --panorama: url("/assets/lake/night-portrait.webp");
+  }
+}
+
+/* On compact detail pages the title occupies the sun and moon's position. */
+@media (max-width: 760px) {
+  .app-shell:not([data-view="table"]) :is(.lake-orb, .lake-flock) {
+    display: none;
   }
 }
 

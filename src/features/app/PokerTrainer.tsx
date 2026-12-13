@@ -1883,6 +1883,15 @@ function PokerTrainerApp() {
     feedback: string;
   } | null>(null);
   const actionBarRef = useRef<HTMLElement>(null);
+  const topbarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const syncHeader = () =>
+      topbarRef.current?.toggleAttribute("data-scrolled", window.scrollY > 8);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    return () => window.removeEventListener("scroll", syncHeader);
+  }, []);
 
   useEffect(() => {
     setError("");
@@ -2508,7 +2517,7 @@ function PokerTrainerApp() {
       className={`app-shell pokguy-shell deck-${data.settings.deckTheme} ${data.settings.animations ? `speed-${data.settings.animationSpeed}` : "animations-off"}`}
     >
       <LakeScene motion={data.settings.animations} />
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <button
           className="brand"
           disabled={!isReady}
