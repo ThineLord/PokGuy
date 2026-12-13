@@ -341,7 +341,9 @@ function PlayerName({ name, ai }: { name: string; ai: boolean }) {
   return (
     <strong title={name}>
       {first}
-      <span className="sr-only">{name.slice(first.length)}</span>
+      {first !== name && (
+        <span className="sr-only">{name.slice(first.length)}</span>
+      )}
     </strong>
   );
 }
@@ -597,7 +599,9 @@ function PokerTable({
                 <span>{formatBigBlinds(player.stack, game.bigBlind)} BB</span>
                 <div className="seat-trail">
                   <span
-                    key={isLastActor ? game.actionSequence : undefined}
+                    key={
+                      isLastActor ? `action-${game.actionSequence}` : undefined
+                    }
                     className={
                       !player.lastAction &&
                       player.status === "active" &&
@@ -619,7 +623,10 @@ function PokerTable({
                             : statusLabel(player.status)}
                   </span>
                   {player.streetContribution > 0 && !game.settled && (
-                    <span className="seat-bet" key={player.streetContribution}>
+                    <span
+                      className="seat-bet"
+                      key={`bet-${player.streetContribution}`}
+                    >
                       <span className="mini-chip-stack" aria-hidden="true">
                         <i />
                         <i />

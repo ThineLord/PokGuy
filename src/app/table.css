@@ -396,6 +396,7 @@
   text-overflow: ellipsis;
 }
 .seat-topline strong {
+  position: relative;
   font-size: 14px;
   font-weight: 620;
 }
@@ -787,7 +788,7 @@
     --deal-y: var(--compact-deal-y);
     top: var(--compact-y);
     left: var(--compact-x);
-    min-height: 45px;
+    min-height: 46px;
     padding: 4px 7px 4px 4px;
     column-gap: 5px;
     border-radius: 24px;
