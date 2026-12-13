@@ -1,0 +1,402 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100">
+  <svg id="fox" x="0" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="fox-sky" x2=".4" y2="1">
+        <stop stop-color="#7cd9ca"/>
+        <stop offset="1" stop-color="#124946"/>
+      </linearGradient>
+      <linearGradient id="fox-fur" x2=".5" y2="1">
+        <stop stop-color="#ffae41"/>
+        <stop offset="1" stop-color="#af3116"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#fox-sky)"/>
+    <g fill="url(#fox-fur)">
+      <path fill="#7f3929" d="M6 100Q43 45 92 100"/>
+      <path fill="#fff1cb" d="M25 69L50 106L76 68"/>
+      <path fill="#114442" d="M22 75Q40 88 84 75L77 89L29 95Z"/>
+      <path fill="#238274" d="M21 76Q46 86 83 75L79 80Q55 92 23 83"/>
+      <path fill="#ffc368" d="M57 86L61 94L56 102L52 95"/>
+      <path fill="#432631" d="M17 47Q8 30 17 7Q36 12 41 36Z"/>
+      <path d="M15 29L20 10Q37 18 41 34L19 45Z"/>
+      <path fill="#804032" d="M20 17L36 36L21 39Z"/>
+      <path fill="#ffac72" d="M21 25L32 35L26 40Z"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#432631" d="M17 47Q8 30 17 7Q36 12 41 36Z"/>
+        <path d="M15 29L20 10Q37 18 41 34L19 45Z"/>
+        <path fill="#804032" d="M20 17L36 36L21 39Z"/>
+        <path fill="#ffac72" d="M21 25L32 35L26 40Z"/>
+      </g>
+      <path d="M5 55L16 43L12 42Q27 26 47 26L41 20L57 24L55 20Q77 27 88 42L84 43L95 55L89 55L96 65L76 72L51 85L23 72L4 65L11 55Z"/>
+      <path fill="#ffbc5d" d="M9 51Q29 29 51 28L45 24Q59 25 65 31Q33 31 9 51"/>
+      <path fill="#fff1d3" d="M4 65L15 61L11 55Q32 54 47 68L50 56L54 67Q71 52 89 55L85 61L96 65L84 67L85 70Q67 73 55 83Q50 87 45 83Q28 72 15 70L16 67Z"/>
+      <path fill="#e3b882" d="M50 84Q65 69 84 64Q66 75 50 84"/>
+      <path fill="#7b341f" d="M24 45L42 52L41 57L30 54Z"/>
+      <path fill="#fff1bf" d="M22 45L30 42L41 49Z"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#7b341f" d="M24 45L42 52L41 57L30 54Z"/>
+        <path fill="#fff1bf" d="M22 45L30 42L41 49Z"/>
+      </g>
+      <g transform="translate(34 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <g transform="translate(66 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <path d="M50 71Q54 79 65 69Q59 82 50 74Q44 77 40 73Q46 74 50 71" fill="#402331"/>
+      <g transform="translate(50 68) scale(1)">
+        <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+        <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+      </g>
+    </g>
+  </svg>
+  <svg id="raccoon" x="100" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="raccoon-sky" x2=".4" y2="1">
+        <stop stop-color="#ffda91"/>
+        <stop offset="1" stop-color="#b37339"/>
+      </linearGradient>
+      <linearGradient id="raccoon-fur" x2=".5" y2="1">
+        <stop stop-color="#9dafb3"/>
+        <stop offset="1" stop-color="#363d4b"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#raccoon-sky)"/>
+    <g fill="url(#raccoon-fur)">
+      <path fill="#343945" d="M7 100L26 79L73 77L95 100"/>
+      <path fill="#c84531" d="M24 73H79L74 88L28 98Z"/>
+      <path fill="#ff8055" d="M24 83L42 86L26 90Z"/>
+      <g transform="rotate(-7 50 50)">
+        <path fill="#fff0cf" d="M18 46Q11 38 12 16Q33 9 44 34Z"/>
+        <path fill="#2c2933" d="M18 40L17 21Q28 19 38 31Z"/>
+        <g transform="translate(100 0) scale(-1 1)">
+          <path fill="#fff0cf" d="M18 46Q11 38 12 16Q33 9 44 34Z"/>
+          <path fill="#2c2933" d="M18 40L17 21Q28 19 38 31Z"/>
+        </g>
+        <path d="M4 58L11 46L8 45Q26 27 44 24L39 18L53 21L52 15Q75 21 92 45L89 46L96 58L89 58L94 67Q73 83 50 83Q25 82 6 67L11 58Z"/>
+        <path fill="#ffedc9" d="M4 64Q27 29 45 45L50 57L56 45Q76 30 96 64Q76 78 53 85Q25 81 4 64"/>
+        <path fill="#212831" d="M6 64Q26 40 38 48Q55 63 33 69Q18 71 6 64"/>
+        <path fill="#c99a60" d="M23 59Q33 67 41 57Q36 70 23 59"/>
+        <g transform="translate(100 0) scale(-1 1)">
+          <path fill="#212831" d="M6 64Q26 40 38 48Q55 63 33 69Q18 71 6 64"/>
+          <path fill="#c99a60" d="M23 59Q33 67 41 57Q36 70 23 59"/>
+        </g>
+        <g transform="translate(32 55) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <g transform="translate(68 55) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <path fill="#d9c5a8" d="M36 77L50 56L64 77Q50 95 36 77"/>
+        <path fill="#fff3d7" d="M38 73L50 55L60 76Z"/>
+        <g transform="translate(50 70) scale(1.1)">
+          <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+          <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <svg id="owl" x="200" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="owl-sky" x2=".4" y2="1">
+        <stop stop-color="#afdedf"/>
+        <stop offset="1" stop-color="#436980"/>
+      </linearGradient>
+      <linearGradient id="owl-fur" x2=".5" y2="1">
+        <stop stop-color="#bb6c35"/>
+        <stop offset="1" stop-color="#4b2924"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#owl-sky)"/>
+    <g fill="url(#owl-fur)">
+      <path d="M9 103L11 53L4 16L33 23Q51 16 67 23L96 16L89 53L91 103"/>
+      <path fill="#ebb368" d="M21 98Q25 49 50 54Q78 55 79 99"/>
+      <path fill="#aa6136" d="M28 81L37 86L45 80Q41 97 28 81M45 91L54 96L62 90Q56 105 45 91M55 80L63 86L71 79Q69 95 55 80"/>
+      <path fill="#fff0cb" d="M8 19Q40 29 50 47V65Q37 84 17 72Q2 65 12 38Z"/>
+      <circle cx="29" cy="54" r="17" fill="#784332"/>
+      <circle cx="29" cy="53" r="15" fill="#f4b240"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#fff0cb" d="M8 19Q40 29 50 47V65Q37 84 17 72Q2 65 12 38Z"/>
+        <circle cx="29" cy="54" r="17" fill="#784332"/>
+        <circle cx="29" cy="53" r="15" fill="#f4b240"/>
+      </g>
+      <g transform="translate(32 52) scale(1.8)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <g transform="translate(71 52) scale(1.8)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <path fill="#361f2d" d="M10 30Q35 32 50 48Q65 32 90 30L50 56Z"/>
+      <path fill="#f8c960" d="M42 60L50 54L58 60L50 74"/>
+      <path fill="#d26c25" d="M50 54L58 60L50 74"/>
+      <path fill="#e7ae7d" d="M31 24L45 30L39 34ZM44 24L50 26L56 24L50 34ZM69 24L61 34L55 30Z"/>
+    </g>
+  </svg>
+  <svg id="bear" x="300" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="bear-sky" x2=".4" y2="1">
+        <stop stop-color="#bfd9b2"/>
+        <stop offset="1" stop-color="#406859"/>
+      </linearGradient>
+      <linearGradient id="bear-fur" x2=".5" y2="1">
+        <stop stop-color="#c8854a"/>
+        <stop offset="1" stop-color="#65311d"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#bear-sky)"/>
+    <g fill="url(#bear-fur)">
+      <path fill="#472a28" d="M6 102Q22 53 76 73L98 104"/>
+      <path fill="#b37948" d="M27 74H73L51 102Z"/>
+      <circle cx="21" cy="29" r="15"/>
+      <circle cx="21" cy="29" r="9" fill="#5d3128"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <circle cx="21" cy="29" r="15"/>
+        <circle cx="21" cy="29" r="9" fill="#5d3128"/>
+      </g>
+      <path d="M10 62Q10 22 45 21L41 15L52 18L53 14Q90 23 90 62C90 83 63 88 50 88S10 84 10 62"/>
+      <path fill="#db975c" d="M15 53Q17 26 47 23L45 19L52 22L58 24Q28 26 15 53"/>
+      <path fill="#683323" d="M22 40L39 43L39 47L24 45ZM61 43L77 40L76 45L61 47Z"/>
+      <g transform="translate(31 54) scale(0.8800000000000001)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <g transform="translate(69 54) scale(0.8800000000000001)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <path fill="#f4c388" d="M30 73C30 46 69 46 70 73C69 92 32 92 30 73"/>
+      <path fill="#59302a" d="M48 66H52V73L61 70Q59 82 50 76Q41 82 39 70L48 73Z"/>
+      <g transform="translate(50 62) scale(1.4)">
+        <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+        <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+      </g>
+    </g>
+  </svg>
+  <svg id="cat" x="400" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="cat-sky" x2=".4" y2="1">
+        <stop stop-color="#e5c5e4"/>
+        <stop offset="1" stop-color="#836084"/>
+      </linearGradient>
+      <linearGradient id="cat-fur" x2=".5" y2="1">
+        <stop stop-color="#565068"/>
+        <stop offset="1" stop-color="#232432"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#cat-sky)"/>
+    <g fill="url(#cat-fur)">
+      <path fill="#252337" d="M10 102L29 73H71L94 102"/>
+      <path fill="#be3d57" d="M27 75H75L70 92H32Z"/>
+      <circle cx="50" cy="94" r="7" fill="#fdcf6c"/>
+      <path d="M14 44L14 9Q30 13 39 26Q51 22 61 26Q76 11 86 9L86 44L95 58L88 57L94 66Q73 85 50 85Q30 85 6 66L12 57L5 58Z"/>
+      <path fill="#cd8076" d="M18 17L32 30L18 37Z"/>
+      <path fill="#f7be58" d="M18 46Q40 44 44 61Q24 68 18 46"/>
+      <path fill="#93889e" d="M18 61L3 57L2 60ZM21 65L5 67L7 70Z"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#cd8076" d="M18 17L32 30L18 37Z"/>
+        <path fill="#f7be58" d="M18 46Q40 44 44 61Q24 68 18 46"/>
+        <path fill="#93889e" d="M18 61L3 57L2 60ZM21 65L5 67L7 70Z"/>
+      </g>
+      <path fill="#262434" d="M31 30L38 27L42 42ZM44 25H55L50 42ZM60 26L68 30L58 42Z"/>
+      <g transform="translate(36 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <g transform="translate(68 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <path d="M41 71Q47 75 51 70Q56 75 61 69" fill="none" stroke="#e7bdab" stroke-width="2"/>
+      <path fill="#e99991" d="M45 64Q50 61 56 64L51 70Z"/>
+    </g>
+  </svg>
+  <svg id="rabbit" x="500" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="rabbit-sky" x2=".4" y2="1">
+        <stop stop-color="#ffa287"/>
+        <stop offset="1" stop-color="#ae4657"/>
+      </linearGradient>
+      <linearGradient id="rabbit-fur" x2=".5" y2="1">
+        <stop stop-color="#fff6dd"/>
+        <stop offset="1" stop-color="#c6abac"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#rabbit-sky)"/>
+    <g fill="url(#rabbit-fur)">
+      <path fill="#b5acaf" d="M20 100L40 68H72L90 100"/>
+      <g transform="rotate(9 50 50)">
+        <path d="M40 47Q44 25 29 5C11 -12 10 18 24 46M59 45C58 6 74 -12 80 4Q86 20 74 44"/>
+        <path fill="#e4938c" d="M34 44C33 15 18 1 20 17L29 44M64 44Q67 8 77 8Q82 13 69 44Z"/>
+        <path d="M24 48Q31 35 48 34L43 29L56 33L59 29L62 36Q77 40 80 55C108 94 6 101 14 66Z"/>
+        <path fill="#ffd9bd" d="M16 65Q27 62 29 70L17 73M82 65Q74 62 72 70L84 73"/>
+        <g transform="translate(33 59) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <g transform="translate(67 59) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <path fill="#d37a78" d="M45 65Q50 61 55 65L50 70Z"/>
+        <path fill="#fff" d="M46 73H54V80H46Z"/>
+        <path stroke="#65453b" stroke-width="2.4" fill="none" d="M41 71Q45 76 50 70Q55 76 59 71"/>
+      </g>
+      <path fill="#186866" d="M22 77L60 90L80 78L69 97L29 94Z"/>
+      <path fill="#3e9a8f" d="M24 79L60 90L39 91Z"/>
+    </g>
+  </svg>
+  <svg id="wolf" x="600" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="wolf-sky" x2=".4" y2="1">
+        <stop stop-color="#f2af7e"/>
+        <stop offset="1" stop-color="#ad5345"/>
+      </linearGradient>
+      <linearGradient id="wolf-fur" x2=".5" y2="1">
+        <stop stop-color="#8497a3"/>
+        <stop offset="1" stop-color="#374c5a"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#wolf-sky)"/>
+    <g fill="url(#wolf-fur)">
+      <path fill="#293846" d="M13 102L25 61H74L90 102"/>
+      <path fill="#aac1c6" d="M22 77L49 107L77 76"/>
+      <path d="M15 42Q10 26 18 7L38 24L53 19L52 23L65 20L62 26L81 7Q90 28 85 42L96 53L88 54L97 64L81 66L82 75L69 73L50 91L29 73L17 75L18 66L3 64L12 54L4 53Z"/>
+      <path fill="#303240" d="M20 16L34 31L21 39Z"/>
+      <path fill="#d3ded7" d="M10 62L28 54L18 43Q36 40 49 65L50 90L19 62"/>
+      <path fill="#223440" d="M18 42L44 51L43 57L31 58Q21 55 18 42"/>
+      <path fill="#78ceea" d="M24 47L42 53Q32 62 24 47"/>
+      <path fill="#1a202a" d="M31 49L37 51L34 56Z"/>
+      <path fill="#b6c5bf" d="M22 39L37 44L26 34Z"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#303240" d="M20 16L34 31L21 39Z"/>
+        <path fill="#d3ded7" d="M10 62L28 54L18 43Q36 40 49 65L50 90L19 62"/>
+        <path fill="#223440" d="M18 42L44 51L43 57L31 58Q21 55 18 42"/>
+        <path fill="#78ceea" d="M24 47L42 53Q32 62 24 47"/>
+        <path fill="#1a202a" d="M31 49L37 51L34 56Z"/>
+        <path fill="#b6c5bf" d="M22 39L37 44L26 34Z"/>
+      </g>
+      <path fill="#f2f2de" d="M50 57Q41 67 33 72L50 90L67 72Q59 68 50 57"/>
+      <g transform="translate(50 70) scale(1.2)">
+        <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+        <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+      </g>
+      <path stroke="#483840" stroke-width="2" d="M50 75V79M45 80Q50 78 55 80"/>
+    </g>
+  </svg>
+  <svg id="panda" x="700" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="panda-sky" x2=".4" y2="1">
+        <stop stop-color="#b2dc75"/>
+        <stop offset="1" stop-color="#437257"/>
+      </linearGradient>
+      <linearGradient id="panda-fur" x2=".5" y2="1">
+        <stop stop-color="#fff9e8"/>
+        <stop offset="1" stop-color="#ccbfa5"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#panda-sky)"/>
+    <g fill="url(#panda-fur)">
+      <path fill="#32333e" d="M5 102Q16 69 50 69Q83 69 96 102"/>
+      <path fill="#fff3da" d="M26 81L51 110L74 83"/>
+      <g transform="rotate(9 50 50)">
+        <circle cx="22" cy="25" r="15" fill="#272936"/>
+        <g transform="translate(100 0) scale(-1 1)">
+          <circle cx="22" cy="25" r="15" fill="#272936"/>
+        </g>
+        <path d="M9 60Q16 20 46 21L41 17L56 19L54 15Q85 25 91 60C100 98 0 98 9 60"/>
+        <path fill="#282937" d="M18 57C22 37 46 39 41 52Q36 69 24 68Q16 68 18 57"/>
+        <path fill="#b39374" d="M21 57Q31 39 39 54Q31 47 21 57"/>
+        <g transform="translate(100 0) scale(-1 1)">
+          <path fill="#282937" d="M18 57C22 37 46 39 41 52Q36 69 24 68Q16 68 18 57"/>
+          <path fill="#b39374" d="M21 57Q31 39 39 54Q31 47 21 57"/>
+        </g>
+        <g transform="translate(31 55) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <g transform="translate(69 55) scale(1)">
+          <circle r="5.5" fill="#171a24"/>
+          <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+          <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+        </g>
+        <g transform="translate(50 64) scale(0.88)">
+          <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+          <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+        </g>
+        <path fill="#452d31" d="M41 71Q50 76 60 70Q51 86 41 71"/>
+      </g>
+    </g>
+  </svg>
+  <svg id="deer" x="800" width="100" height="100" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="deer-sky" x2=".4" y2="1">
+        <stop stop-color="#a4dcfa"/>
+        <stop offset="1" stop-color="#34768b"/>
+      </linearGradient>
+      <linearGradient id="deer-fur" x2=".5" y2="1">
+        <stop stop-color="#ec9458"/>
+        <stop offset="1" stop-color="#984929"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="url(#deer-sky)"/>
+    <g fill="url(#deer-fur)">
+      <path fill="#944630" d="M12 102L41 64H63L89 102"/>
+      <path fill="#f2c597" d="M32 75H67L51 107"/>
+      <path fill="none" stroke-width="6" stroke="#513327" stroke-linecap="round" d="M38 32Q17 23 28 4M31 28L11 19M30 23L39 15"/>
+      <path fill="#a75634" d="M32 55Q5 55 0 32Q16 28 34 39"/>
+      <path fill="#643831" d="M27 49Q13 47 10 36Q24 37 30 43"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="none" stroke-width="6" stroke="#513327" stroke-linecap="round" d="M38 32Q17 23 28 4M31 28L11 19M30 23L39 15"/>
+        <path fill="#a75634" d="M32 55Q5 55 0 32Q16 28 34 39"/>
+        <path fill="#643831" d="M27 49Q13 47 10 36Q24 37 30 43"/>
+      </g>
+      <path d="M17 47Q21 24 50 25Q79 25 83 47Q85 62 65 76Q50 98 35 76Q15 62 17 47"/>
+      <path fill="#f2d091" d="M20 44Q33 46 41 58L39 73L25 62Q33 55 20 44"/>
+      <path fill="#543528" d="M21 47Q42 48 39 61Q28 61 21 47"/>
+      <circle cx="34" cy="38" r="3.2" fill="#ffd48d"/>
+      <circle cx="43" cy="33" r="2.2" fill="#ffd48d"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#f2d091" d="M20 44Q33 46 41 58L39 73L25 62Q33 55 20 44"/>
+        <path fill="#543528" d="M21 47Q42 48 39 61Q28 61 21 47"/>
+        <circle cx="34" cy="38" r="3.2" fill="#ffd48d"/>
+        <circle cx="43" cy="33" r="2.2" fill="#ffd48d"/>
+      </g>
+      <g transform="translate(33 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <g transform="translate(67 54) scale(1)">
+        <circle r="5.5" fill="#171a24"/>
+        <path fill="#665149" d="M-4 1Q0 5 4 1Q1 8-4 1"/>
+        <circle cx="-1.4" cy="-1.6" r="1.9" fill="#fffce7"/>
+      </g>
+      <path fill="#fce0b6" d="M34 75L50 56L66 75Q50 99 34 75"/>
+      <g transform="translate(50 69) scale(1)">
+        <path fill="#241e25" d="M-7-2C-8-7 8-7 7-2Q7 2 0 5Q-7 2-7-2"/>
+        <ellipse cx="-2" cy="-2.5" rx="3" ry="1.2" fill="#867270"/>
+      </g>
+      <path stroke="#753e29" stroke-width="2" fill="none" d="M44 76Q50 81 56 76"/>
+    </g>
+  </svg>
+</svg>

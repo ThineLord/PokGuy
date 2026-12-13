@@ -18,8 +18,8 @@ const STORAGE_KEY = "pokguy-theme";
 const modes: ThemeMode[] = ["light", "dark", "system"];
 const labels = { light: "浅色", dark: "深色", system: "跟随系统" };
 const descriptions = {
-  light: "暖纸底色，清爽明亮",
-  dark: "柔和暗色，专注牌局",
+  light: "晨光与薄雾",
+  dark: "月色与星空",
   system: "随设备外观自动切换",
 };
 
@@ -33,7 +33,7 @@ function applyTheme(mode: ThemeMode, systemDark: boolean) {
   document.documentElement.dataset.themeMode = mode;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", resolved === "dark" ? "#171e1b" : "#f3f2ec");
+    ?.setAttribute("content", resolved === "dark" ? "#0d2131" : "#d7e7da");
 }
 
 const ThemeContext = createContext<{
@@ -148,7 +148,6 @@ export function ThemeSettings() {
     <section className="panel settings-section appearance-section">
       <div className="panel-heading">
         <div>
-          <p className="eyebrow">{t("界面偏好")}</p>
           <h2>{t("外观")}</h2>
         </div>
         <span className="appearance-note">{t("自动保存于此设备")}</span>

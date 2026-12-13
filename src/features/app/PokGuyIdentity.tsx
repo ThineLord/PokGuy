@@ -1,348 +1,54 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
+// The cutout in the spade follows the ridge behind the table.
 export function PokGuyMark() {
   return (
-    <span className="pokguy-mark" aria-hidden="true">
-      <span className="logo-card logo-card-back">♦</span>
-      <span className="logo-card logo-card-front">
-        <small>A</small>♠
-      </span>
-    </span>
+    <svg
+      className="pokguy-mark"
+      aria-hidden="true"
+      viewBox="0 0 40 40"
+      fill="currentColor"
+    >
+      <path
+        fillRule="evenodd"
+        d="M20 1C15 8 2 13 2 23a9.3 9.3 0 0 0 16 6.4c-.6 3.8-2.5 6.3-5.1 8.1h14.2c-2.6-1.8-4.5-4.3-5.1-8.1A9.3 9.3 0 0 0 38 23C38 13 25 8 20 1Zm-13 24 9-10 3.1 3 4-5L33 25l-10-8-3.5 4.5-3.6-2.7Z"
+      />
+    </svg>
   );
 }
 
-type Point = [number, number, number];
-type Edge = [Point, Point, number];
-type Scene = "table" | "scenario" | "history" | "stats" | "settings";
-
-// A small architectural model, projected from world space without a WebGL runtime.
-function makePavilion(): Edge[] {
-  const edges: Edge[] = [];
-  const line = (a: Point, b: Point, weight = 1) => edges.push([a, b, weight]);
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    weight = 1,
-  ) => {
-    const p: Point[] = [
-      [x, y, z],
-      [x + w, y, z],
-      [x + w, y, z + d],
-      [x, y, z + d],
-      [x, y + h, z],
-      [x + w, y + h, z],
-      [x + w, y + h, z + d],
-      [x, y + h, z + d],
-    ];
-    for (const [a, b] of [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 0],
-      [4, 5],
-      [5, 6],
-      [6, 7],
-      [7, 4],
-      [0, 4],
-      [1, 5],
-      [2, 6],
-      [3, 7],
-    ])
-      line(p[a], p[b], weight);
-  };
-  // Terraced plinth, glass pavilion, cantilevered upper gallery and folded roof.
-  for (let i = 0; i < 4; i++)
-    box(
-      -150 + i * 7,
-      -12 + i * 4,
-      -88 + i * 5,
-      300 - i * 14,
-      4,
-      176 - i * 10,
-      0.7,
-    );
-  box(-115, 4, -58, 230, 70, 116);
-  box(-127, 74, -70, 254, 7, 140, 1.5);
-  box(-86, 81, -45, 172, 51, 90);
-  box(-100, 132, -58, 200, 5, 116, 1.4);
-  for (let x = -105; x <= 105; x += 21) {
-    line([x, 4, 58], [x, 74, 58], 0.65);
-    line([x, 4, -58], [x, 74, -58], 0.5);
-  }
-  for (let z = -45; z <= 45; z += 18) {
-    line([-115, 4, z], [-115, 74, z], 0.65);
-    line([115, 4, z], [115, 74, z], 0.65);
-  }
-  for (let x = -75; x <= 75; x += 15) line([x, 81, -45], [x, 132, -45], 0.55);
-  for (const x of [-106, 106])
-    for (const z of [-49, 49]) box(x, 4, z, 4, 70, 4, 1.2);
-  for (let i = 0; i < 9; i++)
-    box(-35, -9 + i * 2.5, 110 - i * 5, 70, 2.5, 5, 0.6);
-  // Two offset architectural fins echo the overlapping cards in the brand mark.
-  for (const dx of [-28, 28]) {
-    const a: Point = [dx - 32, 137, -38],
-      b: Point = [dx + 25, 167, -38];
-    const c: Point = [dx + 25, 167, 38],
-      d: Point = [dx - 32, 137, 38];
-    line(a, b, 1.4);
-    line(b, c, 1.4);
-    line(c, d, 1.4);
-    line(d, a, 1.4);
-    for (let z = -28; z < 38; z += 11)
-      line([dx - 32, 137, z], [dx + 25, 167, z], 0.45);
-  }
-  // PokGuy lettering is part of the model, with extruded strokes on the facade.
-  const letters: number[][][] = [
-    [
-      [0, 0],
-      [0, 24],
-      [12, 24],
-      [16, 20],
-      [16, 14],
-      [12, 11],
-      [0, 11],
-    ],
-    [
-      [0, 0],
-      [0, 15],
-      [13, 15],
-      [13, 0],
-      [0, 0],
-    ],
-    [
-      [0, 0],
-      [0, 24],
-    ],
-    [
-      [13, 17],
-      [0, 8],
-      [14, 0],
-    ],
-    [
-      [17, 20],
-      [13, 24],
-      [3, 24],
-      [0, 20],
-      [0, 4],
-      [4, 0],
-      [17, 0],
-      [17, 11],
-      [9, 11],
-    ],
-    [
-      [0, 16],
-      [0, 3],
-      [3, 0],
-      [13, 0],
-      [13, 16],
-    ],
-    [
-      [0, 16],
-      [6, 0],
-      [12, 16],
-    ],
-    [
-      [6, 0],
-      [2, -8],
-    ],
-  ];
-  const offsets = [0, 23, 44, 44, 66, 92, 113, 113];
-  letters.forEach((stroke, index) => {
-    const points = stroke.map(
-      ([x, y]) => [x + offsets[index] - 65, y + 94, 46] as Point,
-    );
-    for (let i = 1; i < points.length; i++) {
-      line(points[i - 1], points[i], 1.8);
-      line(
-        [points[i - 1][0], points[i - 1][1], 49],
-        [points[i][0], points[i][1], 49],
-        0.8,
-      );
-    }
-    for (const p of points) line(p, [p[0], p[1], 49], 0.6);
-  });
-  // Survey lines and landscape frames ground the building in a larger site.
-  for (let i = -240; i <= 240; i += 40) {
-    line([i, -13, -180], [i, -13, 180], 0.15);
-    line([-240, -13, i * 0.75], [240, -13, i * 0.75], 0.15);
-  }
-  for (const x of [-174, 165]) {
-    box(x, 0, -42, 18, 36, 18, 0.5);
-    box(x - 7, 36, -49, 32, 28, 32, 0.65);
-  }
-  return edges;
-}
-
-const model = makePavilion();
-const cameraAngles: Record<Scene, number> = {
-  table: -0.5,
-  scenario: -0.48,
-  history: 0.55,
-  stats: -0.95,
-  settings: 0.18,
+const paths = {
+  table:
+    "M12 2C10 5 3 8 3 13a4.7 4.7 0 0 0 8 3c-.2 2-1 4-2.5 5h7c-1.5-1-2.3-3-2.5-5a4.7 4.7 0 0 0 8-3c0-5-7-8-9-11Z",
+  scenario:
+    "m7 16-2 .5a2 2 0 0 1-2.4-1.6L1 6.7a2 2 0 0 1 1.6-2.4l7.6-1.5a2 2 0 0 1 2.4 1.6l.2 1M11.5 6.4l9 1.8a2 2 0 0 1 1.5 2.3l-2 10a2 2 0 0 1-2.4 1.5l-9-1.8a2 2 0 0 1-1.5-2.3l2-10a2 2 0 0 1 2.4-1.5ZM15 11l1.5 3.1-2.5 2.4-1.6-3Z",
+  history: "M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3.5 2.3",
+  stats: "M4 20v-7h3v7zM10.5 20V4h3v16zM17 20V9h3v11z",
+  settings:
+    "M9 4 10 2h4l1 2 2.3 1.3 2.4-.2 2 3.5-1.4 2V13l1.4 2.4-2 3.4-2.5-.2L15 20l-1 2h-4l-1-2-2.3-1.4-2.4.2-2-3.4L3.7 13v-2.4l-1.4-2 2-3.5 2.4.2ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z",
+  globe:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z",
+  players:
+    "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7m2 3.5a5 5 0 0 1 4 5V21",
+  restart: "M3 5v6h6M3 11a9 9 0 1 1 2 7",
+  chips:
+    "M16 6c0 4-14 4-14 0s14-4 14 0ZM2 6v5c0 2 6 3.7 10 2M2 11v5q0 3 8 3M16 6v4m1 3v8m-4-4h8",
+  hint: "M8.5 17c0-4-3.5-3.5-3.5-9a7 7 0 0 1 14 0c0 5.5-3.5 5-3.5 9Zm1 4h5M12 17v-6m-2-2 2 2 2-2",
+  down: "m6 9 6 6 6-6",
+  crown: "M4 17 2 6l6 5 4-8 4 8 6-5-2 11ZM5 21h14",
 };
 
-export function ArchitecturalBackdrop({
-  view,
-  motion,
-}: {
-  view: Scene;
-  motion: boolean;
-}) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const target = useRef(cameraAngles[view]);
-  useEffect(() => {
-    target.current = cameraAngles[view];
-  }, [view]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0,
-      angle = target.current,
-      lift = 0,
-      focus = 0,
-      focusTarget = 0;
-    let width = 0,
-      height = 0,
-      lastTime = 0;
-    let visible = !document.hidden;
-    const resize = () => {
-      const bounds = canvas.getBoundingClientRect();
-      width = bounds.width;
-      height = bounds.height;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-    const onFocus = (event: FocusEvent) => {
-      const el = event.target as HTMLElement;
-      const section = el.closest(".panel, .note-field");
-      focusTarget = section
-        ? (section.getBoundingClientRect().top / window.innerHeight - 0.4) *
-          0.15
-        : 0;
-    };
-    const draw = (time: number) => {
-      if (!visible) return;
-      const reduced = !motion || media.matches;
-      const blend = reduced
-        ? 1
-        : 1 - Math.exp(-Math.min(time - lastTime, 64) / 180);
-      lastTime = time;
-      angle += (target.current - angle) * blend;
-      lift += (Math.min(window.scrollY / 1800, 0.3) - lift) * blend;
-      focus += (focusTarget - focus) * blend;
-      ctx.clearRect(0, 0, width, height);
-      const yaw = angle,
-        pitch = 0.38 + lift + focus;
-      const scale = Math.min(width / 530, height / 360);
-      const stroke = getComputedStyle(canvas).color;
-      const project = ([x, y, z]: Point) => {
-        const rx = x * Math.cos(yaw) + z * Math.sin(yaw);
-        const rz = -x * Math.sin(yaw) + z * Math.cos(yaw);
-        const ry = (y - 60) * Math.cos(pitch) - rz * Math.sin(pitch);
-        const depth = (y - 60) * Math.sin(pitch) + rz * Math.cos(pitch);
-        const perspective = 900 / (900 - depth);
-        return [
-          width * 0.5 + rx * scale * perspective,
-          height * 0.53 - ry * scale * perspective,
-          depth,
-        ];
-      };
-      for (const [a, b, weight] of model) {
-        const p = project(a),
-          q = project(b);
-        ctx.beginPath();
-        ctx.moveTo(p[0], p[1]);
-        ctx.lineTo(q[0], q[1]);
-        ctx.strokeStyle = stroke;
-        ctx.globalAlpha = Math.min(
-          0.56,
-          0.17 + weight * 0.17 + (p[2] + 150) / 2400,
-        );
-        ctx.lineWidth = weight > 1 ? 1.05 : 0.7;
-        ctx.stroke();
-      }
-      // Only animate during movement; the settled model uses no animation loop.
-      if (
-        Math.abs(target.current - angle) > 0.0005 ||
-        Math.abs(Math.min(window.scrollY / 1800, 0.3) - lift) > 0.0005 ||
-        Math.abs(focusTarget - focus) > 0.0005
-      )
-        frame = requestAnimationFrame(draw);
-      else frame = 0;
-    };
-    const wake = () => {
-      if (!frame && visible) {
-        lastTime = performance.now() - 16;
-        frame = requestAnimationFrame(draw);
-      }
-    };
-    const onVisibility = () => {
-      visible = !document.hidden;
-      if (visible) wake();
-      else {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-    const observer = new ResizeObserver(() => {
-      resize();
-      wake();
-    });
-    observer.observe(canvas);
-    // A mutation of the scene attribute starts the interpolation without rebuilding the canvas.
-    const sceneObserver = new MutationObserver(wake);
-    sceneObserver.observe(canvas, {
-      attributes: true,
-      attributeFilter: ["data-scene"],
-    });
-    sceneObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    const focusListener = (e: FocusEvent) => {
-      onFocus(e);
-      wake();
-    };
-    window.addEventListener("scroll", wake, { passive: true });
-    document.addEventListener("focusin", focusListener);
-    document.addEventListener("visibilitychange", onVisibility);
-    media.addEventListener("change", wake);
-    resize();
-    wake();
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      sceneObserver.disconnect();
-      window.removeEventListener("scroll", wake);
-      document.removeEventListener("focusin", focusListener);
-      document.removeEventListener("visibilitychange", onVisibility);
-      media.removeEventListener("change", wake);
-    };
-  }, [motion]);
-
+export function Icon({ name }: { name: keyof typeof paths }) {
   return (
-    <div
-      className={`architecture-backdrop ${view === "table" ? "is-hidden" : ""}`}
+    <svg
       aria-hidden="true"
+      className="icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      strokeLinecap="round"
     >
-      <canvas ref={canvasRef} data-scene={view} />
-      <div className="architecture-caption">
-        <span>POKGUY PAVILION</span>
-        <span>STUDY IN PLAY · 01—04</span>
-      </div>
-    </div>
+      <path d={paths[name]} />
+    </svg>
   );
 }
