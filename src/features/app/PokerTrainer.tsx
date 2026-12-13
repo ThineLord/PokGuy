@@ -77,7 +77,9 @@ import {
 import { DataManagement, useBackupExport } from "./DataManagement";
 import { evaluateTrainingDecision } from "./trainingFeedback";
 import { LanguageProvider, useI18n } from "./i18n";
-import { ArchitecturalBackdrop, PokGuyMark } from "./PokGuyIdentity";
+import { Icon, PokGuyMark } from "./PokGuyIdentity";
+import { LakeScene } from "./LakeScene";
+import { seatStyle } from "./seatLayout";
 import { ThemeProvider, ThemeSelect, ThemeSettings, useTheme } from "./theme";
 import { replayTimeline } from "./replayTimeline";
 import {
@@ -277,25 +279,7 @@ function dealerSeatForPosition(position: string, playerCount: number): number {
 }
 
 function tableSizeLabel(count: number, locale: "zh-CN" | "en"): string {
-  const format =
-    count === 2
-      ? locale === "zh-CN"
-        ? "单挑"
-        : "Heads-up"
-      : count === 6
-        ? locale === "zh-CN"
-          ? "六人桌"
-          : "6-max"
-        : count === 9
-          ? locale === "zh-CN"
-            ? "满员桌"
-            : "Full ring"
-          : locale === "zh-CN"
-            ? "多人桌"
-            : "Multiway";
-  return locale === "zh-CN"
-    ? `${count} 人 · ${format}`
-    : `${count} players · ${format}`;
+  return locale === "zh-CN" ? `${count} 人桌` : `${count}-max`;
 }
 
 function TableSizePicker({
@@ -315,7 +299,7 @@ function TableSizePicker({
       className={`table-size-picker ${count !== currentCount ? "has-pending-size" : ""}`}
     >
       <label className="table-size-field">
-        <span>{locale === "zh-CN" ? "人数场" : "Players"}</span>
+        <Icon name="players" />
         <select
           aria-label={locale === "zh-CN" ? "选择人数场" : "Table size"}
           value={count}
@@ -327,6 +311,7 @@ function TableSizePicker({
             </option>
           ))}
         </select>
+        <Icon name="down" />
       </label>
       {count !== currentCount && (
         <button className="table-size-apply" onClick={() => onStart(count)}>
@@ -347,51 +332,18 @@ function TableSizePicker({
   );
 }
 
-// Larger tables retain clockwise seats and a dedicated, unobstructed board.
-function fullTableSeatStyle(
-  seat: number,
-  count: number,
-): CSSProperties | undefined {
-  if (count <= 6) return undefined;
-  const angle = (seat * Math.PI * 2) / count;
-  const compact: Record<number, number[][]> = {
-    7: [
-      [50, 91],
-      [17, 73],
-      [17, 27],
-      [33, 9],
-      [67, 9],
-      [83, 27],
-      [83, 73],
-    ],
-    8: [
-      [50, 91],
-      [17, 73],
-      [17, 27],
-      [17, 9],
-      [50, 9],
-      [83, 9],
-      [83, 27],
-      [83, 73],
-    ],
-    9: [
-      [50, 91],
-      [17, 75],
-      [17, 57],
-      [17, 27],
-      [33, 9],
-      [67, 9],
-      [83, 27],
-      [83, 57],
-      [83, 75],
-    ],
-  };
-  return {
-    "--seat-x": `${50 - 41 * Math.sin(angle)}%`,
-    "--seat-y": `${50 + 36 * Math.cos(angle)}%`,
-    "--seat-mobile-x": `${compact[count][seat][0]}%`,
-    "--seat-mobile-y": `${compact[count][seat][1]}%`,
-  } as CSSProperties;
+function shortName(name: string) {
+  return name.split(" · ")[0];
+}
+
+function PlayerName({ name, ai }: { name: string; ai: boolean }) {
+  const first = ai ? shortName(name) : name;
+  return (
+    <strong title={name}>
+      {first}
+      <span className="sr-only">{name.slice(first.length)}</span>
+    </strong>
+  );
 }
 
 function PokerTable({
@@ -451,286 +403,261 @@ function PokerTable({
     .map((id) => seatedLabels.get(id))
     .filter(Boolean)
     .join(" / ");
-  const [showShuffle, setShowShuffle] = useState(true);
-  useEffect(() => {
-    setShowShuffle(true);
-    const timer = window.setTimeout(() => setShowShuffle(false), 720);
-    return () => window.clearTimeout(timer);
-  }, [game.handId]);
   return (
-    <div
-      className={`poker-table ${game.players.length > 6 ? "full-ring-table" : ""} street-${game.street} ${game.settled ? "is-settled" : ""}`}
-      aria-label={t("德州扑克牌桌")}
-    >
-      {detailPlayer && (
-        <dialog
-          className="seat-detail-dialog"
-          ref={detailDialog}
-          aria-labelledby="seat-detail-title"
-          onClose={() => {
-            setDetailId(null);
-            // WebKit does not focus pointer-clicked buttons by default.
-            detailTrigger.current?.focus({ preventScroll: true });
-          }}
-        >
-          <h2 id="seat-detail-title">{displayName(detailPlayer)}</h2>
-          <dl>
-            <dt>{t("筹码")}</dt>
-            <dd>{formatBigBlinds(detailPlayer.stack, game.bigBlind)} BB</dd>
-            <dt>{t("位置")}</dt>
-            <dd>{detailPlayer.positionLabel}</dd>
-            <dt>{t("状态")}</dt>
-            <dd>{statusLabel(detailPlayer.status)}</dd>
-          </dl>
-          <p>{t("座位详情只显示公开信息。")}</p>
-          <form method="dialog">
-            <button autoFocus>{t("关闭座位详情")}</button>
-          </form>
-        </dialog>
-      )}
-      <div className="table-rail" aria-hidden="true" />
+    <>
       <div
-        className="table-flow-ring"
-        aria-label={`${t("顺时针行动")}。${t("从庄家左侧开始发牌")}`}
+        className={`poker-table ${game.players.length > 6 ? "full-ring-table" : ""} street-${game.street} ${game.settled ? "is-settled" : ""}`}
+        aria-label={t("德州扑克牌桌")}
       >
-        <i className="flow-arrow flow-arrow-top" aria-hidden="true">
-          ›
-        </i>
-        <i className="flow-arrow flow-arrow-right" aria-hidden="true">
-          ⌄
-        </i>
-        <i className="flow-arrow flow-arrow-bottom" aria-hidden="true">
-          ‹
-        </i>
-        <i className="flow-arrow flow-arrow-left" aria-hidden="true">
-          ⌃
-        </i>
-      </div>
-      {showShuffle && (
-        <div
-          className="shuffle-theater"
-          key={`shuffle-${game.handId}`}
-          aria-hidden="true"
-        >
-          <span />
-          <span />
-          <span />
-          <span />
-          <i>
-            {t("洗牌")} · {t("准备发牌")}
-          </i>
-        </div>
-      )}
-      <div className="table-center">
-        <div className="pot-pill">
-          <span className="pot-stack" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>
-            {t("底池")}{" "}
-            <strong>{formatBigBlinds(tablePot(game), game.bigBlind)} BB</strong>
-          </span>
-          {sidePotCount > 0 && (
-            <small>
-              {sidePotCount}{" "}
-              {locale === "en"
-                ? sidePotCount === 1
-                  ? "side pot"
-                  : t("个边池")
-                : t("个边池")}
-            </small>
-          )}
-        </div>
-        <div className="community-cards" aria-label={t("公共牌")}>
-          {Array.from({ length: 5 }, (_, index) => {
-            const card = game.board[index];
-            return (
-              <span
-                className={`board-card-slot ${card ? "has-card street-reveal" : ""}`}
-                key={card ? `${card.rank}-${card.suit}` : `slot-${index}`}
-                style={{ animationDelay: `${index < 3 ? index * 75 : 0}ms` }}
-              >
-                <CardView card={card} />
-              </span>
-            );
-          })}
-        </div>
-        <p className="street-label">{streetLabel(game.street).toUpperCase()}</p>
-        {game.settled && game.outcome && (
-          <div className="pot-award" key={`award-${game.handId}`} role="status">
-            <span aria-hidden="true">● ● ●</span>
-            {winnerNames ? `${winnerNames} · ` : ""}
-            {game.outcome.reason === "showdown" ? t("摊牌结算") : t("弃牌获胜")}
-          </div>
-        )}
-      </div>
-      {game.players.map((player, index) => {
-        const active = game.actingPlayerId === player.id;
-        const visualIndex =
-          (game.players.length - player.seat) % game.players.length;
-        const seatClass = `seat seat-${visualIndex}-${game.players.length}`;
-        const isLastActor = lastActorId === player.id;
-        const lastActionType = isLastActor
-          ? lastRecord?.action.type
-          : undefined;
-        const actionClass = lastActionType ? `action-${lastActionType}` : "";
-        const isSmallBlind = player.positionLabel.includes("SB");
-        const isBigBlind = player.positionLabel === "BB";
-        const lostStackAtSettlement =
-          game.settled &&
-          player.stack <= CHIP_EPSILON &&
-          player.status !== "folded";
-        const blindClass = isSmallBlind
-          ? "small-blind"
-          : isBigBlind
-            ? "big-blind"
-            : "";
-        const playerName = displayName(player);
-        return (
-          <article
-            key={player.id}
-            className={`${seatClass} ${active ? "is-acting" : ""} ${isLastActor ? "is-last-actor" : ""} ${actionClass} ${player.status === "folded" ? "is-folded" : ""}`}
-            aria-label={
-              locale === "zh-CN"
-                ? `${playerName}，${t("筹码")} ${formatBigBlinds(player.stack, game.bigBlind)}`
-                : `${playerName}, ${t("筹码")} ${formatBigBlinds(player.stack, game.bigBlind)}`
-            }
-            data-acting-label={t("当前行动")}
-            data-deal-order={dealOrderByPlayer.get(player.id)}
-            data-last-action={lastActionType}
-            data-seat={player.seat}
-            style={fullTableSeatStyle(
-              game.players.filter((candidate) => candidate.seat < player.seat)
-                .length,
-              game.players.length,
-            )}
+        {detailPlayer && (
+          <dialog
+            className="seat-detail-dialog"
+            ref={detailDialog}
+            aria-labelledby="seat-detail-title"
+            onClose={() => {
+              setDetailId(null);
+              // WebKit does not focus pointer-clicked buttons by default.
+              detailTrigger.current?.focus({ preventScroll: true });
+            }}
           >
-            <button
-              className="seat-details-trigger"
-              aria-label={`${t("查看座位详情")} ${playerName}`}
-              onClick={(event) => {
-                detailTrigger.current = event.currentTarget;
-                setDetailId(player.id);
-              }}
-            />
-            {player.positionLabel.startsWith("BTN") && (
-              <span className="dealer-button" aria-label={t("庄家按钮")}>
-                D
-              </span>
-            )}
-            <div className="seat-topline">
-              <strong>{playerName}</strong>
-              <span
-                className={`seat-position ${blindClass}`}
-                aria-label={
-                  isSmallBlind
-                    ? `${t("小盲")}，${formatBigBlinds(game.smallBlind, game.bigBlind)} BB`
-                    : isBigBlind
-                      ? `${t("大盲")}，${formatBigBlinds(game.bigBlind, game.bigBlind)} BB`
-                      : player.positionLabel
-                }
-              >
-                {isSmallBlind ? (
-                  <>
-                    <b>{t("小盲")}</b>
-                    <small>
-                      SB · {formatBigBlinds(game.smallBlind, game.bigBlind)}
-                    </small>
-                  </>
-                ) : isBigBlind ? (
-                  <>
-                    <b>{t("大盲")}</b>
-                    <small>
-                      BB · {formatBigBlinds(game.bigBlind, game.bigBlind)}
-                    </small>
-                  </>
-                ) : (
-                  player.positionLabel
-                )}
-              </span>
+            <h2 id="seat-detail-title">{displayName(detailPlayer)}</h2>
+            <dl>
+              <dt>{t("筹码")}</dt>
+              <dd>{formatBigBlinds(detailPlayer.stack, game.bigBlind)} BB</dd>
+              <dt>{t("位置")}</dt>
+              <dd>{detailPlayer.positionLabel}</dd>
+              <dt>{t("状态")}</dt>
+              <dd>{statusLabel(detailPlayer.status)}</dd>
+            </dl>
+            <p>{t("座位详情只显示公开信息。")}</p>
+            <form method="dialog">
+              <button autoFocus>{t("关闭座位详情")}</button>
+            </form>
+          </dialog>
+        )}
+        <div className="table-rail" aria-hidden="true">
+          <div className="leather">
+            <div className="felt">
+              <div className="bet-line" />
             </div>
-            <div className="hole-cards">
-              {player.holeCards.map((card, cardIndex) => {
-                const dealOrder = dealOrderByPlayer.get(player.id) ?? index;
-                const dealStep = cardIndex * dealSeats.length + dealOrder;
-                return (
+          </div>
+        </div>
+        <div className="table-center">
+          <div className="pot-pill">
+            <span className="pot-stack" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>
+              {t("底池")}{" "}
+              <strong>
+                {formatBigBlinds(tablePot(game), game.bigBlind)} BB
+              </strong>
+            </span>
+            {sidePotCount > 0 && (
+              <small>
+                {sidePotCount}{" "}
+                {locale === "en"
+                  ? sidePotCount === 1
+                    ? "side pot"
+                    : t("个边池")
+                  : t("个边池")}
+              </small>
+            )}
+          </div>
+          <div className="community-cards" aria-label={t("公共牌")}>
+            {Array.from({ length: 5 }, (_, index) => {
+              const card = game.board[index];
+              return (
+                <span
+                  className={`board-card-slot ${card ? "has-card street-reveal" : ""}`}
+                  key={card ? `${card.rank}-${card.suit}` : `slot-${index}`}
+                  style={{ animationDelay: `${index < 3 ? index * 75 : 0}ms` }}
+                >
+                  <CardView card={card} />
+                </span>
+              );
+            })}
+          </div>
+          <p className="street-label">
+            {streetLabel(game.street).toUpperCase()}
+          </p>
+        </div>
+        {game.players.map((player, index) => {
+          const active = game.actingPlayerId === player.id;
+          const visualIndex =
+            (game.players.length - player.seat) % game.players.length;
+          const seatClass = `seat seat-${visualIndex}-${game.players.length}`;
+          const isLastActor = lastActorId === player.id;
+          const lastActionType = isLastActor
+            ? lastRecord?.action.type
+            : undefined;
+          const actionClass = lastActionType ? `action-${lastActionType}` : "";
+          const isSmallBlind = player.positionLabel.includes("SB");
+          const isBigBlind = player.positionLabel === "BB";
+          const lostStackAtSettlement =
+            game.settled &&
+            player.stack <= CHIP_EPSILON &&
+            player.status !== "folded";
+          const blindClass = isSmallBlind
+            ? "small-blind"
+            : isBigBlind
+              ? "big-blind"
+              : "";
+          const playerName = displayName(player);
+          const ai = player.kind === "ai";
+          return (
+            <article
+              key={player.id}
+              className={`${seatClass} ${ai ? "opponent" : "hero-seat"} ${active ? "is-acting" : ""} ${isLastActor ? "is-last-actor" : ""} ${actionClass} ${player.status === "folded" ? "is-folded" : ""}`}
+              aria-label={
+                locale === "zh-CN"
+                  ? `${playerName}，${t("筹码")} ${formatBigBlinds(player.stack, game.bigBlind)}`
+                  : `${playerName}, ${t("筹码")} ${formatBigBlinds(player.stack, game.bigBlind)}`
+              }
+              data-winner={winnerIds.includes(player.id) || undefined}
+              data-acting-label={t("当前行动")}
+              data-deal-order={dealOrderByPlayer.get(player.id)}
+              data-last-action={lastActionType}
+              data-seat={player.seat}
+              style={seatStyle(
+                game.players.filter((candidate) => candidate.seat < player.seat)
+                  .length,
+                game.players.length,
+              )}
+            >
+              <button
+                className="seat-details-trigger"
+                aria-label={`${t("查看座位详情")} ${playerName}`}
+                onClick={(event) => {
+                  detailTrigger.current = event.currentTarget;
+                  setDetailId(player.id);
+                }}
+              />
+              {player.positionLabel.startsWith("BTN") && (
+                <span className="dealer-button" aria-label={t("庄家按钮")}>
+                  D
+                </span>
+              )}
+              <span
+                className="seat-portrait"
+                aria-hidden="true"
+                style={{
+                  backgroundPositionX: `${(player.seat * 100) / (MAX_TABLE_PLAYERS - 1)}%`,
+                }}
+              />
+              <div className="seat-topline">
+                <PlayerName name={playerName} ai={ai} />
+                <span
+                  className={`seat-position ${blindClass}`}
+                  aria-label={
+                    isSmallBlind
+                      ? `${t("小盲")}，${formatBigBlinds(game.smallBlind, game.bigBlind)} BB`
+                      : isBigBlind
+                        ? `${t("大盲")}，${formatBigBlinds(game.bigBlind, game.bigBlind)} BB`
+                        : player.positionLabel
+                  }
+                >
+                  {(isSmallBlind || isBigBlind) && (
+                    <span className="sr-only">
+                      {t(isSmallBlind ? "小盲" : "大盲")}
+                    </span>
+                  )}
+                  {player.positionLabel}
+                </span>
+              </div>
+              <div className="hole-cards">
+                {player.holeCards.map((card, cardIndex) => {
+                  const dealOrder = dealOrderByPlayer.get(player.id) ?? index;
+                  const dealStep = cardIndex * dealSeats.length + dealOrder;
+                  return (
+                    <span
+                      className="dealt-card"
+                      data-deal-step={dealStep}
+                      key={`${game.handId}-${player.id}-${cardIndex}`}
+                      style={
+                        {
+                          "--deal-step": dealStep,
+                        } as CSSProperties
+                      }
+                    >
+                      <CardView
+                        card={card}
+                        hidden={
+                          player.kind === "ai" &&
+                          !(reveal && player.status !== "folded")
+                        }
+                      />
+                    </span>
+                  );
+                })}
+              </div>
+              <div className="seat-meta">
+                <span>{formatBigBlinds(player.stack, game.bigBlind)} BB</span>
+                <div className="seat-trail">
                   <span
-                    className="dealt-card"
-                    data-deal-step={dealStep}
-                    key={`${game.handId}-${player.id}-${cardIndex}`}
-                    style={
-                      {
-                        animationDelay: `${620 + dealStep * 105}ms`,
-                        "--deal-step": dealStep,
-                      } as CSSProperties
+                    key={isLastActor ? game.actionSequence : undefined}
+                    className={
+                      !player.lastAction &&
+                      player.status === "active" &&
+                      !lostStackAtSettlement
+                        ? "sr-only"
+                        : isLastActor
+                          ? `seat-status action-callout action-callout-${lastActionType}`
+                          : "seat-status"
                     }
                   >
-                    <CardView
-                      card={card}
-                      hidden={
-                        player.kind === "ai" &&
-                        !(reveal && player.status !== "folded")
-                      }
-                    />
+                    {lostStackAtSettlement
+                      ? t("筹码归零")
+                      : player.status === "all-in"
+                        ? actionLabel("all-in").toUpperCase()
+                        : player.lastAction
+                          ? actionLabel(player.lastAction.split(" ")[0])
+                          : active && aiBusy
+                            ? t("思考中")
+                            : statusLabel(player.status)}
                   </span>
-                );
-              })}
-            </div>
-            <div className="seat-meta">
-              <span>{formatBigBlinds(player.stack, game.bigBlind)} BB</span>
-              <span>
-                {lostStackAtSettlement
-                  ? t("筹码归零")
-                  : player.status === "all-in"
-                    ? actionLabel("all-in").toUpperCase()
-                    : player.lastAction
-                      ? actionLabel(player.lastAction)
-                      : active && aiBusy
-                        ? t("思考中")
-                        : statusLabel(player.status)}
-              </span>
-            </div>
-            {player.streetContribution > 0 && (
-              <span
-                className="seat-bet"
-                key={`${game.actionSequence}-${player.streetContribution}`}
-              >
-                <span className="mini-chip-stack" aria-hidden="true">
-                  <i />
+                  {player.streetContribution > 0 && !game.settled && (
+                    <span className="seat-bet" key={player.streetContribution}>
+                      <span className="mini-chip-stack" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span>
+                        <span className="sr-only">{t("投入")} </span>
+                        {formatBigBlinds(
+                          player.streetContribution,
+                          game.bigBlind,
+                        )}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </div>
+              {isLastActor && lastActionType && (
+                <span
+                  className={`action-effect action-effect-${lastActionType}`}
+                  key={`effect-${game.actionSequence}-${player.id}`}
+                  aria-hidden="true"
+                >
                   <i />
                   <i />
                 </span>
-                <span>
-                  {t("投入")}{" "}
-                  {formatBigBlinds(player.streetContribution, game.bigBlind)}
-                </span>
-              </span>
-            )}
-            {isLastActor && player.lastAction && (
-              <span
-                className={`action-callout action-callout-${lastActionType}`}
-                key={`${game.actionSequence}-${player.id}`}
-                aria-hidden="true"
-              >
-                {actionLabel(player.lastAction)}
-              </span>
-            )}
-            {isLastActor && lastActionType && (
-              <span
-                className={`action-effect action-effect-${lastActionType}`}
-                key={`effect-${game.actionSequence}-${player.id}`}
-                aria-hidden="true"
-              >
-                <i />
-                <i />
-              </span>
-            )}
-          </article>
-        );
-      })}
-    </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      {game.settled && game.outcome && (
+        <div className="pot-award" key={`award-${game.handId}`} role="status">
+          <Icon name="crown" />
+          {winnerNames ? `${winnerNames} · ` : ""}
+          {game.outcome.reason === "showdown" ? t("摊牌结算") : t("弃牌获胜")}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -1011,7 +938,6 @@ function ReviewPanel({
     <section className="panel review-panel" aria-label={t("训练反馈")}>
       <div className="panel-heading review-panel-heading">
         <div>
-          <p className="eyebrow">{t("复盘实验室")}</p>
           <h2>{t("训练反馈")}</h2>
         </div>
         {entries.length > 0 && (
@@ -1267,7 +1193,6 @@ function StatsView({ data }: { data: PersistedData }) {
       <section className="panel">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">{t("长期统计")}</p>
             <h2>{t("训练概览")}</h2>
           </div>
           <span className="sample-warning">{t("少量样本统计不稳定")}</span>
@@ -1309,7 +1234,6 @@ function StatsView({ data }: { data: PersistedData }) {
       <section className="panel">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">{t("位置表现")}</p>
             <h2>{t("按位置拆分")}</h2>
           </div>
         </div>
@@ -1484,7 +1408,6 @@ function SettingsView({
       <section className="panel settings-section">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">{t("牌桌")}</p>
             <h2>{t("基础设置")}</h2>
           </div>
         </div>
@@ -1628,7 +1551,6 @@ function SettingsView({
       <section className="panel settings-section">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">{t("对手池")}</p>
             <h2>{t("AI 个性")}</h2>
           </div>
         </div>
@@ -1713,7 +1635,7 @@ function SettingsView({
       <section className="panel settings-section">
         <div className="panel-heading">
           <div>
-            <p className="eyebrow">{t("本地数据")}</p>
+            <p className="eyebrow">{t("仅本地 · 非真钱")}</p>
             <h2>{t("导入与导出")}</h2>
           </div>
         </div>
@@ -1770,6 +1692,13 @@ function ScenarioView({
   const [opponents, setOpponents] = useState(2);
   const [error, setError] = useState("");
   useEffect(() => setError(""), [locale]);
+  const preview = useMemo(() => {
+    try {
+      return parseCards(hole).slice(0, 2);
+    } catch {
+      return [];
+    }
+  }, [hole]);
   const positionOptions = tablePositions(opponents + 1);
   const effectivePosition = positionOptions.includes(position)
     ? position
@@ -1812,8 +1741,16 @@ function ScenarioView({
     <section className="panel scenario-panel">
       <div className="panel-heading">
         <div>
-          <p className="eyebrow">{t("单手牌训练")}</p>
           <h2>{t("构建一个决策节点")}</h2>
+        </div>
+        <div className="scenario-preview" aria-hidden="true">
+          {[0, 1].map((index) => (
+            <CardView
+              key={index}
+              card={preview[index]}
+              hidden={!preview[index]}
+            />
+          ))}
         </div>
       </div>
       <p className="panel-copy">
@@ -2399,7 +2336,11 @@ function PokerTrainerApp() {
       return;
     const frame = window.requestAnimationFrame(() => {
       actionBarRef.current?.scrollIntoView({
-        behavior: data.settings.animations ? "smooth" : "auto",
+        behavior:
+          data.settings.animations &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "smooth"
+            : "instant",
         block: "end",
       });
     });
@@ -2559,7 +2500,7 @@ function PokerTrainerApp() {
       data-view={view}
       className={`app-shell pokguy-shell deck-${data.settings.deckTheme} ${data.settings.animations ? `speed-${data.settings.animationSpeed}` : "animations-off"}`}
     >
-      <ArchitecturalBackdrop view={view} motion={data.settings.animations} />
+      <LakeScene motion={data.settings.animations} />
       <header className="topbar">
         <button
           className="brand"
@@ -2586,13 +2527,13 @@ function PokerTrainerApp() {
               disabled={!isReady}
               onClick={() => setView(id)}
             >
+              <Icon name={id} />
               <span className="nav-label-full">{label}</span>
               <span className="nav-label-short">{shortLabel}</span>
             </button>
           ))}
         </nav>
         <div className="topbar-meta">
-          <span className="local-badge">{t("仅本地 · 非真钱")}</span>
           <ThemeSelect />
           <button
             type="button"
@@ -2602,26 +2543,14 @@ function PokerTrainerApp() {
             aria-label={t(locale === "zh-CN" ? "切换到英文" : "切换到中文")}
             title={t(locale === "zh-CN" ? "切换到英文" : "切换到中文")}
           >
-            <span aria-hidden="true">{locale === "zh-CN" ? "文" : "A"}</span>
-            {t(locale === "zh-CN" ? "英文" : "中文")}
+            <Icon name="globe" />
+            {locale === "zh-CN" ? "EN" : "ZH"}
           </button>
         </div>
       </header>
       <div className="app-content" key={view}>
         {view !== "table" && (
           <div className="page-intro">
-            <p className="eyebrow">
-              {
-                (
-                  {
-                    scenario: "01 / THE PRACTICE",
-                    history: "02 / THE REVIEW",
-                    stats: "03 / THE PROGRESS",
-                    settings: "04 / THE STUDIO",
-                  } as const
-                )[view]
-              }
-            </p>
             <h1>
               {t(
                 (
@@ -2634,25 +2563,6 @@ function PokerTrainerApp() {
                 )[view],
               )}
             </h1>
-            <p>
-              {locale === "zh-CN"
-                ? (
-                    {
-                      scenario: "把注意力，留给每一个决定。",
-                      history: "回到那一手，看见新的可能。",
-                      stats: "让每一次练习，都留下轨迹。",
-                      settings: "为你，调整每一个细节。",
-                    } as const
-                  )[view]
-                : (
-                    {
-                      scenario: "Make room for a better decision.",
-                      history: "A fresh perspective on every hand.",
-                      stats: "Small decisions. Lasting progress.",
-                      settings: "A space that plays your way.",
-                    } as const
-                  )[view]}
-            </p>
           </div>
         )}
         {saveBlock && (
@@ -2691,7 +2601,7 @@ function PokerTrainerApp() {
                 <p className="eyebrow">
                   {isScenarioHand ? t("单手牌训练") : t("标准现金桌训练")}
                 </p>
-                <h1>
+                <h1 className={isScenarioHand ? "" : "sr-only"}>
                   {locale === "zh-CN"
                     ? `${game.players.length} ${t("人桌")}`
                     : `${game.players.length}${t("人桌")}`}{" "}
@@ -2731,41 +2641,47 @@ function PokerTrainerApp() {
                   )
                 ) : (
                   <>
-                    <button onClick={() => startCashHand(data)}>
-                      {t("重新开局")}
+                    <button
+                      onClick={() => startCashHand(data)}
+                      aria-label={t("重新开局")}
+                      title={t("重新开局")}
+                    >
+                      <Icon name="restart" />
+                      <span>{t("重新开局")}</span>
                     </button>
                     <button
+                      aria-label={t("重新买入")}
                       disabled={!canRebuyHero}
                       title={
                         !game.settled
                           ? t("等待本手结束后才能重新买入")
                           : !canRebuyHero
                             ? t("当前筹码不低于买入目标")
-                            : undefined
+                            : t("重新买入")
                       }
                       onClick={() => {
                         rebuyHeroAndContinue();
                       }}
                     >
-                      {t("重新买入")}
+                      <Icon name="chips" />
+                      <span>{t("重新买入")}</span>
                     </button>
                   </>
                 )}
               </div>
             </section>
-            <PokerTable game={game} aiBusy={aiBusy} />
-            {game.settled && <ShowdownBreakdown game={game} />}
             <details className="table-insights">
               <summary>
-                <span>
+                <Icon name="hint" />
+                <span className="sr-only">
                   {locale === "zh-CN"
                     ? "牌局详情与训练辅助"
                     : "Hand details & training aids"}
                 </span>
-                <span className="insights-hint">
-                  {locale === "zh-CN" ? "按需展开" : "Explore"}
-                  <i aria-hidden="true">＋</i>
+                <span aria-hidden="true">
+                  {locale === "zh-CN" ? "训练辅助" : "Insights"}
                 </span>
+                <Icon name="down" />
               </summary>
               <p className="dealing-note">
                 <strong>{t("顺时针行动")}</strong> · {t("从庄家左侧开始发牌")}
@@ -2890,6 +2806,7 @@ function PokerTrainerApp() {
                   )}
               </section>
             </details>
+            <PokerTable game={game} aiBusy={aiBusy} />
             {game.settled ? (
               <section className="action-bar complete-bar">
                 <div className="completion-copy">
@@ -2982,12 +2899,12 @@ function PokerTrainerApp() {
                         );
                         const actorName = actor
                           ? actor.kind === "ai"
-                            ? aiName(actor.personalityId, actor.name)
+                            ? shortName(aiName(actor.personalityId, actor.name))
                             : actor.name
                           : t("牌桌");
                         return `${actorName} ${t("行动中")}`;
                       })()}
-                  <span className="decision-context">
+                  <span className="decision-context sr-only">
                     {t("底池")} {formatBigBlinds(pot, game.bigBlind)} ·{" "}
                     {t("跟注")} {formatBigBlinds(toCall, game.bigBlind)} ·{" "}
                     {hero?.positionLabel || "—"}
@@ -3004,6 +2921,7 @@ function PokerTrainerApp() {
                     {quickSizes.map((amount, index) => (
                       <button
                         key={`${amount}-${index}`}
+                        className={amount === betAmount ? "chosen" : ""}
                         onClick={() =>
                           setBetAmount(
                             Math.min(
@@ -3019,13 +2937,18 @@ function PokerTrainerApp() {
                       </button>
                     ))}
                     <button onClick={() => setBetAmount(maxRaiseTo)}>
-                      {actionLabel("all-in")}
+                      {locale === "zh-CN" ? "最大" : "Max"}
                     </button>
                   </div>
                   <div className="sizing-input">
                     <input
                       aria-label={t("下注滑杆")}
                       type="range"
+                      style={
+                        {
+                          "--filled": `${(100 * (betAmount - minRaiseTo)) / Math.max(maxRaiseTo - minRaiseTo, CHIP_EPSILON)}%`,
+                        } as CSSProperties
+                      }
                       min={chipsToBigBlinds(
                         Math.min(minRaiseTo, maxRaiseTo),
                         game.bigBlind,
@@ -3042,26 +2965,31 @@ function PokerTrainerApp() {
                           setBetAmount(roundChips(nextAmount * game.bigBlind));
                       }}
                     />
-                    <input
-                      aria-label={t("下注总额")}
-                      type="number"
-                      min={chipsToBigBlinds(
-                        Math.min(minRaiseTo, maxRaiseTo),
-                        game.bigBlind,
-                      )}
-                      max={chipsToBigBlinds(maxRaiseTo, game.bigBlind)}
-                      step={bigBlindStep(game.bigBlind)}
-                      value={chipsToBigBlinds(betAmount, game.bigBlind)}
-                      aria-invalid={
-                        game.actingPlayerId === HERO_ID &&
-                        sizedActionValidation?.legal === false
-                      }
-                      onChange={(event) => {
-                        const nextAmount = event.currentTarget.valueAsNumber;
-                        if (Number.isFinite(nextAmount))
-                          setBetAmount(roundChips(nextAmount * game.bigBlind));
-                      }}
-                    />
+                    <div className="wager-field">
+                      <input
+                        aria-label={t("下注总额")}
+                        type="number"
+                        min={chipsToBigBlinds(
+                          Math.min(minRaiseTo, maxRaiseTo),
+                          game.bigBlind,
+                        )}
+                        max={chipsToBigBlinds(maxRaiseTo, game.bigBlind)}
+                        step={bigBlindStep(game.bigBlind)}
+                        value={chipsToBigBlinds(betAmount, game.bigBlind)}
+                        aria-invalid={
+                          game.actingPlayerId === HERO_ID &&
+                          sizedActionValidation?.legal === false
+                        }
+                        onChange={(event) => {
+                          const nextAmount = event.currentTarget.valueAsNumber;
+                          if (Number.isFinite(nextAmount))
+                            setBetAmount(
+                              roundChips(nextAmount * game.bigBlind),
+                            );
+                        }}
+                      />
+                      <span aria-hidden="true">BB</span>
+                    </div>
                   </div>
                   {game.actingPlayerId === HERO_ID &&
                     sizedActionValidation?.legal === false && (
@@ -3134,6 +3062,7 @@ function PokerTrainerApp() {
                 </div>
               </section>
             )}
+            {game.settled && <ShowdownBreakdown game={game} />}
           </div>
         )}
         {view === "scenario" && (

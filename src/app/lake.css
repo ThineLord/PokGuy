@@ -1,0 +1,186 @@
+.lake-scene {
+  --panorama: url("/assets/lake/day.webp");
+  --source-x: 12%;
+  --source-y: 26%;
+  --reflection: light-dark(#fffde8, #cff2ff);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    var(--panorama) center / 100% 100% no-repeat,
+    linear-gradient(light-dark(#d3e5df, #0c1e30), light-dark(#779d9c, #18394a));
+}
+
+:root[data-theme="dark"] .lake-scene {
+  --panorama: url("/assets/lake/night.webp");
+}
+
+@media (orientation: portrait) {
+  .lake-scene {
+    --source-x: 12%;
+    --source-y: 23%;
+    --panorama: url("/assets/lake/day-portrait.webp");
+  }
+
+  :root[data-theme="dark"] .lake-scene {
+    --panorama: url("/assets/lake/night-portrait.webp");
+  }
+}
+
+/* Keep the disc round independently of the landscape's aspect ratio. */
+.lake-orb {
+  position: absolute;
+  top: var(--source-y);
+  left: var(--source-x);
+  width: min(10vmin, 6.25rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(#fff, #fffde1);
+  box-shadow:
+    0 0 1.5vmin #fffcdd,
+    0 0 5vmin 2vmin #ffd385ab,
+    0 0 12vmin 5vmin #ffdf9991;
+}
+
+:root[data-theme="dark"] .lake-orb {
+  width: min(8vmin, 5rem);
+  background:
+    radial-gradient(ellipse at 70% 65%, #9ccce45e, transparent 26%),
+    radial-gradient(ellipse at 30% 54%, #ace0ec75, transparent 13%),
+    radial-gradient(ellipse at 48% 24%, #a9d6e772, transparent 26%),
+    linear-gradient(135deg, #fffff3, #d4eff6);
+  box-shadow:
+    0 0 1.5vmin #e7f6ff85,
+    0 0 6vmin 1vmin #a2e9ff5e,
+    0 0 12vmin 5vmin #81d6ff2e;
+}
+
+.lake-flock {
+  position: absolute;
+  left: 4%;
+  top: 23%;
+  width: 7%;
+  color: #26474499;
+}
+
+@media (orientation: portrait) {
+  .lake-flock {
+    left: 20%;
+    width: 12%;
+  }
+}
+
+:root[data-theme="dark"] .lake-flock {
+  display: none;
+}
+
+.lake-mist::before,
+.lake-mist::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  width: 32%;
+  height: 17%;
+  background:
+    radial-gradient(ellipse 47% 14% at 47% 70%, #fff8, transparent),
+    radial-gradient(ellipse 32% 8% at 32% 57%, #fff5, transparent),
+    radial-gradient(ellipse 49% 28% at 50% 48%, #fff4, transparent);
+  opacity: 0.3;
+}
+
+.lake-mist::before {
+  left: -8%;
+}
+
+.lake-mist::after {
+  right: -5%;
+  top: 43%;
+}
+
+:root[data-theme="dark"] .lake-mist {
+  opacity: 0.45;
+}
+
+.lake-glints {
+  position: absolute;
+  top: 66%;
+  left: var(--source-x);
+  color: var(--reflection);
+}
+
+.lake-glints::before,
+.lake-glints::after {
+  content: "";
+  position: absolute;
+  width: 1.5vmin;
+  height: 1px;
+  border-radius: 100%;
+  background: currentColor;
+  box-shadow:
+    -2vmin 1vmin 1px,
+    1vmin 2.3vmin 1px,
+    -0.4vmin 5.1vmin 0.5px,
+    -3vmin 6vmin 1px,
+    4vmin 8vmin 1px,
+    -5vmin 12vmin 1px,
+    2vmin 13vmin 0.5px,
+    0 14vmin 0.5px;
+}
+
+.lake-glints::after {
+  top: -3vmin;
+  left: -1.5vmin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lake-scene[data-motion="true"] .lake-mist::before {
+    animation: mist-drift 21s ease-in-out infinite alternate;
+  }
+
+  .lake-scene[data-motion="true"] .lake-mist::after {
+    animation: mist-drift 34s ease-in-out infinite alternate-reverse;
+  }
+
+  .lake-scene[data-motion="true"] .lake-flock {
+    animation: birds-glide 33s ease-in-out infinite alternate;
+  }
+
+  .lake-scene[data-motion="true"] .lake-glints::before {
+    animation: sun-glints 2.3s ease-in-out infinite alternate;
+  }
+
+  .lake-scene[data-motion="true"] .lake-glints::after {
+    animation: sun-glints 1.7s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes mist-drift {
+  from {
+    transform: translate3d(-17%, 0, 0);
+    opacity: 0.19;
+  }
+  to {
+    transform: translate3d(24%, -10%, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes birds-glide {
+  to {
+    transform: translate3d(64%, -94%, 0) scale(0.68);
+  }
+}
+
+@keyframes sun-glints {
+  from {
+    transform: translate3d(-0.4vmin, 0, 0) scaleX(0.7);
+    opacity: 0.15;
+  }
+  to {
+    transform: translate3d(0.4vmin, -0.2vmin, 0) scaleX(1.25);
+    opacity: 0.92;
+  }
+}

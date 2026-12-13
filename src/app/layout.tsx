@@ -3,8 +3,11 @@ import { headers } from "next/headers";
 import { siteOriginFromHeaders } from "../features/app/siteOrigin";
 import { themeInitScript } from "../features/app/themeInit";
 import "./globals.css";
-import "./pokguy.css";
 import "./theme.css";
+import "./lake.css";
+import "./pokguy.css";
+import "./table.css";
+import "./panels.css";
 
 const title = "PokGuy";
 const description = "完全本地运行的单机德州扑克训练、复盘与统计工具。";
@@ -45,7 +48,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f3f2ec",
+  themeColor: "#d7e7da",
 };
 
 export default function RootLayout({
